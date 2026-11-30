@@ -26,7 +26,7 @@ here's a snippet from [a blog I wrote over a year ago](https://kuber.studio/blog
 
 80% of ChatGPT's usage is Practical Guidance, Writing and Seeking Information.
 
-That is *not* your audience, your user base _is_ that 4.2% sliver.
+That is *not* your audience, your user base _is_ that 4.2-7.5% sliver.
 
 Anyone that pays for your tool, goes into the model picker to select a model (with scattered naming schemes, checkpoints and versions, no less) already has a good sense of the stakes and depth of their own query. They know when they want speed and when they want horsepower.
 
