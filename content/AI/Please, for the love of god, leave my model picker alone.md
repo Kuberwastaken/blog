@@ -56,7 +56,7 @@ The router has no context on how big our ticketing system is, so it's just as li
 
 Or if I'm studying for an exam with multiple sources and attachments that's on my disk, on surface it's basic questions but I may be referring to very specific notes from a very specific book that a smaller model may completely miss.
 
-It doesn't have that context when routing over the model.
+It doesn't have that context when routing.
 
 and these aren't edge cases I'm cherry-picking or making up, they're everyday workflows that expose the core failure mode of every "auto" router with taking too few steps when precision matters, or burning time on too many steps when you just need an answer.
 
