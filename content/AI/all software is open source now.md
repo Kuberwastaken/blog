@@ -78,7 +78,7 @@ And now people are attempting things like this with a fraction of the resources 
 
 ## LLM Decompilation 101
 
-A lot of my understanding of this comes from personal experience working on [Claurst](https://github.com/Kuberwastaken/claurst) after [Claude Code's source was exposed through an npm sourcemap](https://kuber.studio/blog/AI/Claude-Code's-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm,-Let's-Talk-About-it) a few months ago, and from being fortunate enough to speak with a few people tinkering with these ideas since April.
+A lot of my understanding of this comes from personal experience working on [Claurst](https://github.com/Kuberwastaken/claurst) after [Claude Code's source was exposed through an npm sourcemap](https://kuber.studio/blog/AI/Claude-Codes-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm-Lets-Talk-About-it) a few months ago, and from being fortunate enough to speak with a few people tinkering with these ideas since April.
 
 The best part is that the most interesting part isn’t the ability to decompile software itself, we've had tools like Ghidra, IDA, and various language-specific decompilers for decades.
 
@@ -133,7 +133,7 @@ And the same general approach carries over to reconstructing applications.
 With Claurst, I used one agent to turn the exposed Claude Code source into detailed behavioral specifications, and another to implement those specifications in Rust without access to the original TypeScript.
 
 <!-- COMPONENT blog-ref-embed :
-  https://kuber.studio/blog/AI/Claude-Code's-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm,-Let's-Talk-About-it
+  https://kuber.studio/blog/AI/Claude-Codes-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm-Lets-Talk-About-it
 -->
 
 Of course, exposed source code is a much easier starting point than a decompiled native executable, and that separation alone doesn't guarantee a legally clean-room implementation.

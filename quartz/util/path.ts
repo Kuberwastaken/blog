@@ -47,20 +47,28 @@ export function getFullSlug(window: Window): FullSlug {
   return res
 }
 
-// MindDump URL filter: apostrophes (straight and curly) are dropped from URL
-// slugs ("Let's-talk" -> "Lets-talk"); keepApostrophes reproduces the pre-filter
-// behaviour for legacy redirect aliases
-function sluggify(s: string, keepApostrophes = false): string {
+// MindDump URL filter: apostrophes (straight and curly) and sentence
+// punctuation are dropped from URL slugs ("Let's-talk," -> "Lets-talk").
+// Periods are dropped at the end of a word ("vs." -> "vs") and kept inside one ("2.0").
+// keepApostrophes + keepPunctuation reproduce earlier URL generations for
+// legacy redirect aliases
+function sluggify(s: string, keepApostrophes = false, keepPunctuation = false): string {
   return s
     .split("/")
     .map((segment) => {
-      const cleaned = segment
+      let cleaned = segment
         .replace(/\s/g, "-")
         .replace(/&/g, "-and-")
         .replace(/%/g, "-percent")
         .replace(/\?/g, "")
         .replace(/#/g, "")
-      return keepApostrophes ? cleaned : cleaned.replace(/['\u2019\u02bc]/g, "")
+      if (!keepApostrophes) cleaned = cleaned.replace(/['\u2019\u02bc]/g, "")
+      if (!keepPunctuation) {
+        cleaned = cleaned
+          .replace(/[,;:!()"\u201c\u201d\u2018]/g, "")
+          .replace(/\.+(?=-|$)/g, "")
+      }
+      return cleaned
     })
     .join("/") // always use / as sep
     .replace(/\/$/, "")
@@ -97,7 +105,30 @@ export function legacySlugifyFilePath(fp: FilePath, excludeExt?: boolean): FullS
     ext = ""
   }
 
-  let slug = sluggify(withoutFileExt, true)
+  let slug = sluggify(withoutFileExt, true, true)
+
+  // treat _index as index
+  if (endsWith(slug, "_index")) {
+    slug = slug.replace(/_index$/, "index")
+  }
+
+  return (slug + ext) as FullSlug
+}
+
+/**
+ * Slug a file path the way MindDump URLs worked between the apostrophe filter
+ * and the punctuation filter (apostrophes dropped, other punctuation kept).
+ * Used to emit redirect aliases so URLs from that generation keep working.
+ */
+export function punctuatedSlugifyFilePath(fp: FilePath, excludeExt?: boolean): FullSlug {
+  fp = stripSlashes(fp) as FilePath
+  let ext = _getFileExtension(fp)
+  const withoutFileExt = fp.replace(new RegExp(ext + "$"), "")
+  if (excludeExt || [".md", ".html", undefined].includes(ext)) {
+    ext = ""
+  }
+
+  let slug = sluggify(withoutFileExt, false, true)
 
   // treat _index as index
   if (endsWith(slug, "_index")) {

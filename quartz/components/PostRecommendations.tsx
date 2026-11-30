@@ -9,7 +9,7 @@ export default (() => {
   const PostRecommendations: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     const posts = allFiles.filter(p => p.slug !== "index" && !p.slug?.endsWith("/index") && !p.slug?.startsWith("BITS/") && !p.slug?.startsWith("tags/") && !p.frontmatter?.draft)
     const pinnedSlugs = [
-      "AI/Claude-Codes-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm,-Lets-Talk-About-it",
+      "AI/Claude-Codes-Entire-Source-Code-Got-Leaked-via-a-Sourcemap-in-npm-Lets-Talk-About-it",
       "AI/all-software-is-open-source-now",
       "Projects/How-I-Managed-To-Get-Doom-In-A-QR-Code",
     ]
