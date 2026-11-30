@@ -10,7 +10,7 @@ modified:
 ---
 There's a particular frustration that's been bugging me with most implementations of "auto" modes and fallbacks in AI harnesses.
 
-It was the one thing I swore never to touch when working on [Claurst](https://github.com/Kuberwastaken/claurst) with exception of an auto-balancer implementation for free models, and even that was strictly about getting a reliable response, instead the "perfect" model.
+It was the one thing I swore never to touch when working on [Claurst](https://github.com/Kuberwastaken/claurst) with exception of an auto-balancer implementation for free models, and even that was strictly about getting a reliable response, instead of routing to the "perfect" model.
 
 Watching third-party harnesses roll out their own version of _"we'll pick the best model for your task, based on availability"_ has started to almost feel like a canon event and every time I see it, my eyes roll for one simple reason.
 
