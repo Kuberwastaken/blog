@@ -36,6 +36,7 @@ export const AliasRedirects: QuartzEmitterPlugin = () => ({
   },
   async emit(ctx, content, _resources): Promise<FilePath[]> {
     const { argv } = ctx
+    const base = ctx.cfg.configuration.baseUrl ?? ""
     const fps: FilePath[] = []
 
     for (const [_tree, file] of content) {
@@ -55,6 +56,10 @@ export const AliasRedirects: QuartzEmitterPlugin = () => ({
         }
 
         const redirUrl = resolveRelative(slug, file.data.slug!)
+        // No noindex here: search engines treat an instant refresh as a permanent
+        // redirect and move the old URL's ranking to the new one, but noindex tells
+        // them to drop it instead.
+        const canonical = `https://${joinSegments(base, encodeURI(ogSlug))}`
         const fp = await write({
           ctx,
           content: `
@@ -62,8 +67,7 @@ export const AliasRedirects: QuartzEmitterPlugin = () => ({
             <html lang="en-us">
             <head>
             <title>${ogSlug}</title>
-            <link rel="canonical" href="${redirUrl}">
-            <meta name="robots" content="noindex">
+            <link rel="canonical" href="${canonical}">
             <meta charset="utf-8">
             <meta http-equiv="refresh" content="0; url=${redirUrl}">
             </head>
