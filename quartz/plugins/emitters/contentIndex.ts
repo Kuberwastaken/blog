@@ -49,17 +49,8 @@ function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndex): string {
   const xmlDeclaration = '<?xml version="1.0" encoding="UTF-8"?>';
   
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => {
-    const cleanSlug = slug
-      .split('/')
-      .map(segment => 
-        segment
-          .replace(/[\s\\'"\^\[\]{}()*+?.,~!@#$%^&*=]/g, '-')
-          .replace(/-+/g, '-')
-          .replace(/^-|-$/g, '')
-      )
-      .join('/');
-      
-    const fullUrl = `https://${joinSegments(base, cleanSlug)}`;
+    // The page's real address, as in the RSS feed and llms.txt
+    const fullUrl = `https://${joinSegments(base, encodeURI(slug))}`;
     
     return `  <url>
     <loc>${escapeHTML(fullUrl)}</loc>${content.date ? `
