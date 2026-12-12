@@ -209,7 +209,7 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         logLevel: "silent",
       })
       for (const output of lazyScripts.outputFiles) {
-        const filename = output.path.split(/[\/]/).pop()!
+        const filename = output.path.split(/[\\/]/).pop()!
         promises.push(
           write({
             ctx,
