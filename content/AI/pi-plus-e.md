@@ -2,6 +2,7 @@
 title: OpenAI beat me to proving π + e is irrational
 description: I spent roughly 40½ model-hours trying to prove π + e is irrational. Then OpenAI published a proof of Schanuel’s conjecture, so I went back through the chats.
 literalDashes: true
+socialImage: social-images/pi-plus-e-og.webp
 tags:
   - AI
   - Mathematics
